@@ -36,16 +36,37 @@ add_shortcode('rca_insuretech_form', 'rca_render_form');
 // Enqueue assets
 add_action('wp_enqueue_scripts', 'rca_assets');
 function rca_assets() {
-    if (is_page('rca-offerte')) {
-        wp_enqueue_style('rca-style', RCA_URL . 'assets/style.css', [], RCA_VERSION);
-        wp_enqueue_script('rca-script', RCA_URL . 'assets/script.js', ['jquery'], RCA_VERSION, true);
-        wp_localize_script('rca-script', 'rca_ajax', [
-            'ajaxurl' => admin_url('admin-ajax.php'),
-            'nonce' => wp_create_nonce('rca_nonce'),
-            'privacy_url' => get_privacy_policy_url(),
-            'terms_url' => get_permalink(get_page_by_path('terms-rca'))
-        ]);
+    // Only load on RCA form page
+    if (!is_page('rca-offerte')) {
+        return;
     }
+
+    // 1. Enqueue CSS
+    wp_enqueue_style(
+        'rca-style',
+        RCA_URL . 'assets/style.css',
+        [],
+        RCA_VERSION
+    );
+
+    // 2. Enqueue JS (depends on jQuery)
+    wp_enqueue_script(
+        'rca-script',
+        RCA_URL . 'assets/script.js',
+        ['jquery'],
+        RCA_VERSION,
+        true
+    );
+
+    // 3. Pass PHP data to JS
+    wp_localize_script('rca-script', 'rca_ajax', [
+        'ajaxurl'      => admin_url('admin-ajax.php'),
+        'nonce'        => wp_create_nonce('rca_nonce'),
+        'privacy_url'  => get_privacy_policy_url(),
+        'terms_url'    => get_permalink(get_page_by_path('terms-rca')),
+        'home_url'     => home_url('/'),
+        'loading'      => 'Se încarcă...'
+    ]);
 }
 
 // AJAX handlers (secure backend calls)

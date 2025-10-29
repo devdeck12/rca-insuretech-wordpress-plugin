@@ -1,0 +1,90 @@
+/* ============================================================= */
+/* RCA InsureTech – Wizard Styling (Bootstrap-like)              */
+/* ============================================================= */
+
+.rca-wizard-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.rca-progress {
+    height: 6px;
+    background: #e9ecef;
+    position: relative;
+}
+.rca-progress-bar {
+    height: 100%;
+    background: #007bff;
+    transition: width 0.4s ease;
+}
+
+.rca-step {
+    display: none;
+    padding: 2rem;
+}
+.rca-step.active { display: block; }
+
+.rca-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+@media (max-width: 640px) {
+    .rca-grid { grid-template-columns: 1fr; }
+}
+
+.rca-step h2 {
+    margin-top: 0;
+    color: #212529;
+    font-size: 1.5rem;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+button {
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 1.5rem;
+}
+button:hover { background: #0056b3; }
+.rca-prev { background: #6c757d; }
+.rca-prev:hover { background: #5a6268; }
+
+.rca-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+}
+.rca-table th, .rca-table td {
+    border: 1px solid #dee2e6;
+    padding: 0.75rem;
+    text-align: center;
+}
+.rca-table th { background: #f8f9fa; }
+
+.rca-gdpr {
+    padding: 1.5rem;
+    background: #f8f9fa;
+    font-size: 0.9rem;
+    text-align: center;
+}
+.rca-gdpr a { color: #007bff; text-decoration: underline; }
+
+#pay-now {
+    background: #28a745;
+    font-weight: bold;
+}
+#pay-now:hover { background: #218838; }
